@@ -1,0 +1,500 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080e14;
+    color: white;
+    font-family: 'Rajdhani', sans-serif;
+    overflow: hidden;
+}
+
+#game {
+    position: relative;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    background: #101820;
+}
+
+#gameCanvas {
+    position: absolute;
+    inset: 0;
+}
+
+#gameCanvas canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.topbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 65px;
+    z-index: 5;
+    padding: 0 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(#07111ddd, transparent);
+    pointer-events: none;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+    font-size: 21px;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #f2b84b;
+}
+
+.live {
+    font-family: 'Orbitron', sans-serif;
+    color: #6aff9b;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.hud {
+    position: absolute;
+    z-index: 5;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.hud-box {
+    background: #071522c9;
+    border: 1px solid #ffffff36;
+    border-radius: 6px;
+    padding: 9px 17px;
+    min-width: 90px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+}
+
+.hud-box small {
+    display: block;
+    font-size: 10px;
+    color: #b8c6d2;
+    letter-spacing: 2px;
+}
+
+.hud-box strong {
+    display: block;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 19px;
+    color: #ffce69;
+    margin-top: 5px;
+}
+
+#crosshair {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+    pointer-events: none;
+}
+
+#crosshair::before,
+#crosshair::after {
+    content: "";
+    position: absolute;
+    background: #fff;
+    box-shadow: 0 0 5px #000;
+}
+
+#crosshair::before {
+    width: 2px;
+    height: 24px;
+    left: 11px;
+}
+
+#crosshair::after {
+    height: 2px;
+    width: 24px;
+    top: 11px;
+}
+
+#crosshair span {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    top: 9px;
+    left: 9px;
+}
+
+#hitMarker {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    color: #ffdf62;
+    font-size: 35px;
+    transform: translate(-50%, -50%);
+    z-index: 6;
+    opacity: 0;
+    pointer-events: none;
+    text-shadow: 0 0 10px orange;
+}
+
+#scopeOverlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: #000a;
+}
+
+.scope-circle {
+    width: min(78vw, 78vh);
+    height: min(78vw, 78vh);
+    max-width: 650px;
+    max-height: 650px;
+    border: 9px solid #090d0e;
+    outline: 3px solid #d1d1d1;
+    border-radius: 50%;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: #00000010;
+    overflow: hidden;
+}
+
+.scope-horizontal,
+.scope-vertical {
+    position: absolute;
+    background: #ffffffaa;
+}
+
+.scope-horizontal {
+    width: 100%;
+    height: 1px;
+    top: 50%;
+}
+
+.scope-vertical {
+    height: 100%;
+    width: 1px;
+    left: 50%;
+}
+
+.scope-center {
+    width: 8px;
+    height: 8px;
+    border: 1px solid red;
+    border-radius: 50%;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#messageScreen {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #06101a99;
+    backdrop-filter: blur(5px);
+}
+
+.panel {
+    width: min(480px, 92vw);
+    background: linear-gradient(145deg, #132b36f5, #08131ef5);
+    border: 1px solid #dcae5a70;
+    border-radius: 15px;
+    padding: 35px;
+    text-align: center;
+    box-shadow: 0 15px 70px #000a;
+}
+
+.panel-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.eyebrow {
+    color: #f2bd57;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 3px;
+    font-size: 10px;
+}
+
+.panel h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 37px;
+    margin: 12px 0;
+}
+
+.panel h1 span {
+    color: #f3b84e;
+}
+
+.panel > p:not(.eyebrow) {
+    color: #b9c8d1;
+    margin-bottom: 20px;
+    font-size: 17px;
+}
+
+.controls-info {
+    text-align: left;
+    margin: 20px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.controls-info div {
+    background: #ffffff0b;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.controls-info span {
+    color: #f4c46c;
+    float: right;
+}
+
+button {
+    width: 100%;
+    background: linear-gradient(90deg, #e8a943, #ffe29a);
+    border: none;
+    padding: 15px;
+    border-radius: 5px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+    cursor: pointer;
+    color: #17212a;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: .25s;
+}
+
+button:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 25px #e8a94388;
+}
+
+.bottom-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 5;
+    background: linear-gradient(transparent, #06101add);
+    padding: 25px 20px 12px;
+    display: flex;
+    justify-content: space-between;
+    color: #ffffffaa;
+    font-size: 11px;
+    letter-spacing: 2px;
+    pointer-events: none;
+}
+
+#toast {
+    position: absolute;
+    top: 32%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ffe18b;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 19px;
+    z-index: 8;
+    pointer-events: none;
+    opacity: 0;
+    text-shadow: 0 2px 8px black;
+}
+
+@media(max-width: 650px) {
+    .topbar {
+        padding: 0 12px;
+    }
+
+    .logo {
+        font-size: 15px;
+    }
+
+    .hud {
+        top: 75px;
+        gap: 4px;
+    }
+
+    .hud-box {
+        min-width: 58px;
+        padding: 7px 5px;
+    }
+
+    .hud-box small {
+        font-size: 8px;
+        letter-spacing: 0;
+    }
+
+    .hud-box strong {
+        font-size: 14px;
+    }
+
+    .panel {
+        padding: 23px 17px;
+    }
+
+    .panel h1 {
+        font-size: 29px;
+    }
+
+    .bottom-info {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+}
+
+/* PLAYER HEALTH SYSTEM */
+
+#healthPanel {
+    position: absolute;
+    z-index: 7;
+    bottom: 65px;
+    left: 25px;
+    width: 230px;
+    background: #07131cdd;
+    padding: 13px;
+    border: 1px solid #ffffff40;
+    border-radius: 8px;
+    backdrop-filter: blur(8px);
+}
+
+.health-heading {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    margin-bottom: 9px;
+}
+
+.health-heading span {
+    color: #ff7777;
+}
+
+.health-heading strong {
+    color: white;
+}
+
+.health-track {
+    height: 12px;
+    background: #4b2222;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#healthFill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff2525, #ff7979);
+    transition: width .25s;
+    border-radius: 10px;
+}
+
+/* MINIMAP */
+
+#minimapPanel {
+    position: absolute;
+    z-index: 7;
+    top: 150px;
+    right: 22px;
+    width: 215px;
+    padding: 10px;
+    background: #07131cdd;
+    border: 1px solid #ffffff55;
+    border-radius: 9px;
+    backdrop-filter: blur(8px);
+}
+
+.map-heading {
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    color: #ffe0a0;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+#minimap {
+    width: 100%;
+    aspect-ratio: 1;
+    display: block;
+    border-radius: 5px;
+    background: #273e32;
+}
+
+.map-legend {
+    display: flex;
+    justify-content: space-around;
+    font-size: 10px;
+    margin-top: 8px;
+    color: white;
+}
+
+/* DAMAGE EFFECT */
+
+#damageOverlay {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+        transparent 35%,
+        #ff000080 100%
+    );
+    transition: opacity .15s;
+}
+
+/* MOBILE */
+
+@media(max-width: 650px) {
+
+    #minimapPanel {
+        width: 125px;
+        top: 135px;
+        right: 8px;
+        padding: 6px;
+    }
+
+    .map-heading {
+        font-size: 8px;
+    }
+
+    #healthPanel {
+        width: 170px;
+        left: 10px;
+        bottom: 45px;
+        padding: 9px;
+    }
+
+    .health-heading {
+        font-size: 8px;
+    }
+}
