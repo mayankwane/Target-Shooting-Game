@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REAL SNIPER | 3D Shooting Game</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+<div id="game">
+
+    <div class="topbar">
+        <div class="logo">🎯 REAL <span>SNIPER</span></div>
+        <div class="live">● LIVE TRAINING</div>
+    </div>
+
+    <div class="hud">
+
+        <div class="hud-box">
+            <small>SCORE</small>
+            <strong id="score">0000</strong>
+        </div>
+
+        <div class="hud-box">
+            <small>LEVEL</small>
+            <strong id="level">01</strong>
+        </div>
+
+        <div class="hud-box">
+            <small>TIME</small>
+            <strong id="timer">90</strong>
+        </div>
+
+        <div class="hud-box">
+            <small>ACCURACY</small>
+            <strong id="accuracy">0%</strong>
+        </div>
+
+        <div class="hud-box">
+            <small>AMMO</small>
+            <strong id="ammo">10 / 10</strong>
+        </div>
+
+    </div>
+
+    <!-- Player Health -->
+<div id="healthPanel">
+    <div class="health-heading">
+        <span>❤️ PLAYER HEALTH</span>
+        <strong id="healthValue">100 / 100</strong>
+    </div>
+    <div class="health-track">
+        <div id="healthFill"></div>
+    </div>
+</div>
+
+<!-- Minimap -->
+<div id="minimapPanel">
+    <div class="map-heading">◉ TACTICAL RADAR</div>
+    <canvas id="minimap" width="200" height="200"></canvas>
+    <div class="map-legend">
+        <span>🟢 YOU</span>
+        <span>🔴 ENEMY</span>
+    </div>
+</div>
+
+<!-- Damage effect -->
+<div id="damageOverlay"></div>
+
+<!-- 3D world -->
+<div id="gameCanvas"></div>
+
+    <div id="crosshair">
+        <span></span>
+    </div>
+
+    <div id="hitMarker">✕</div>
+
+    <div id="scopeOverlay">
+        <div class="scope-circle">
+            <div class="scope-horizontal"></div>
+            <div class="scope-vertical"></div>
+            <div class="scope-center"></div>
+        </div>
+    </div>
+
+    <div id="messageScreen">
+        <div class="panel">
+            <div class="panel-icon">🎯</div>
+            <p class="eyebrow">3D SHOOTING SIMULATOR</p>
+            <h1>REAL <span>SNIPER</span></h1>
+            <p id="messageText">
+                Enter the training ground and test your shooting skills!
+            </p>
+
+            <div class="controls-info">
+                <div>🖱 Mouse <span>Aim</span></div>
+                <div>🔫 Left Click <span>Shoot</span></div>
+                <div>🔍 Right Click <span>Scope</span></div>
+                <div>⌨ WASD <span>Move</span></div>
+                <div>🔄 R <span>Reload</span></div>
+                <div>⎋ ESC <span>Pause</span></div>
+            </div>
+
+            <button id="startButton">START MISSION ➜</button>
+        </div>
+    </div>
+
+    <div class="bottom-info">
+        <span>REAL SNIPER TRAINING</span>
+        <span id="environmentName">GREEN RANGE</span>
+        <span>© 2026 REAL SNIPER</span>
+    </div>
+
+    <div id="toast"></div>
+
+</div>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
